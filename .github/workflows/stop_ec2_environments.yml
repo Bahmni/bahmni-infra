@@ -2,8 +2,8 @@ name: Stop EC2 Instances
 
 on:
     schedule:
-        # Runs "At 09:00 PM IST on Moday-Friday. Below time is mentioned in UTC time zone" (see https://crontab.guru)
-        - cron: '30 15 * * 1-5'
+        # Runs "At 04:00 PM IST on Moday-Friday (Github delay will schedule for 9.00 PM). Below time is mentioned in UTC time zone" (see https://crontab.guru)
+        - cron: '30 10 * * 1-5'
     workflow_dispatch:
 
 jobs:
@@ -11,7 +11,7 @@ jobs:
       runs-on: ubuntu-latest
       strategy:
         matrix:
-          instance: ['bahmni-standard-docker']
+          instance: ['bahmni-standard-docker', 'bahmni-dev-lite', 'bahmni-standard-omrs2.8']
       steps:
         - name: Configure AWS Credentials
           uses: aws-actions/configure-aws-credentials@v4
